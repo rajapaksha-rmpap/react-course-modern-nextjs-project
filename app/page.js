@@ -1,12 +1,16 @@
 import Link from "next/link";
 
+import Slideshow from "@/components/slideshow/Slideshow.jsx";
+
 import classes from "./page.module.css";
 
 export default function Home() {
   return (
     <>
       <header className={classes.header}>
-        <div className={classes.slideshow}></div>
+        <div className={classes.slideshow}>
+          <Slideshow />
+        </div>
         <div>
           <div className={classes.hero}>
             <h1>Nextlevel Foods for Nextlevel Foodies</h1>

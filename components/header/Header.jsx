@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 
+import NavLink from "./NavLink";
+
 // importing an image in a NEXT.js project results in an object, not a file path
 import logoImg from "@/assets/logo.png";
 
@@ -38,10 +40,10 @@ export default function Header() {
         <nav className={classes.nav}>
           <ul>
             <li>
-              <Link href="/meals">Explore Meals</Link>
+              <NavLink href="/meals">Explore Meals</NavLink>
             </li>
             <li>
-              <Link href="/community">Join the Community</Link>
+              <NavLink href="/community">Join the Community</NavLink>
             </li>
           </ul>
         </nav>
