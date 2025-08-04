@@ -1,15 +1,20 @@
+import { Suspense } from "react";
 import Link from "next/link";
 
 import MealGrid from "@/components/meals/MealGrid.jsx";
+import LoadingPage from "../loading";
 
 import { getMeals } from "@/lib/meals";
 
 import classes from "./page.module.css";
 
 // server-side component functions can be async
-export default async function MealsPage() {
+async function Meals() {
   const meals = await getMeals();
+  return <MealGrid meals={meals} />;
+}
 
+export default function MealsPage() {
   return (
     <>
       <header className={classes.header}>
@@ -20,7 +25,9 @@ export default async function MealsPage() {
         </p>
       </header>
       <main className={classes.main}>
-        <MealGrid meals={meals} />
+        <Suspense fallback={<LoadingPage />}>
+          <Meals />
+        </Suspense>
       </main>
     </>
   );
