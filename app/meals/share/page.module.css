@@ -96,3 +96,17 @@
   color: #979797;
   cursor: not-allowed;
 }
+
+.error {
+  width: fit-content;
+  padding: 20px 40px;
+  border: 2px solid red;
+  border-radius: 10px;
+
+  color: red;
+}
+
+.error-text {
+  /* margin-bottom: 20px; */
+  color: red;
+}

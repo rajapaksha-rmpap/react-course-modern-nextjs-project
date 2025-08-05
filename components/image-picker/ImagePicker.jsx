@@ -1,14 +1,17 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 
 import classes from "./ImagePicker.module.css";
 
 // we are alreay inside a <form>
-export default function ImagePicker({ label, name }) {
+export default function ImagePicker({ label, name, resetTrigger }) {
   const [pickedImageFile, setPickedImageFile] = useState(null);
   const input = useRef();
+
+  // reset the image if the component get rerendered due to a form submission error
+  useEffect(() => setPickedImageFile(null), [resetTrigger]);
 
   function handlePickImage() {
     // click the file input programmatically
@@ -16,11 +19,10 @@ export default function ImagePicker({ label, name }) {
   }
 
   function handleImageChange(event) {
-    console.log("ImagePicker - handleImageChange - I'm here");
-
     // get the picked image file
     const imageFile = event.target.files[0];
     if (!imageFile) {
+      setPickedImageFile(null);
       return;
     }
 
@@ -49,7 +51,6 @@ export default function ImagePicker({ label, name }) {
           accept="image/png, image/jpeg"
           onChange={handleImageChange}
           className={classes.input}
-          required
         />
         <button
           type="button"

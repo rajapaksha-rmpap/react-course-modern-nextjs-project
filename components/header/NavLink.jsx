@@ -7,7 +7,6 @@ import classes from "./NavLink.module.css";
 
 // supports special styling when the Link is active
 export default function NavLink({ href, children }) {
-  console.log("NavLink - rendering...");
   const path = usePathname();
 
   const className = classes.link + " " + (href === path ? classes.active : "");
