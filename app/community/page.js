@@ -5,6 +5,12 @@ import communityIcon from "@/assets/icons/community.png";
 import eventsIcon from "@/assets/icons/events.png";
 import classes from "./page.module.css";
 
+// page metadata
+export const metadata = {
+  title: "Next Foodies - join the community",
+  description: "View our community members and join us",
+};
+
 export default function CommunityPage() {
   return (
     <>

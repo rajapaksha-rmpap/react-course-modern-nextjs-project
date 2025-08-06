@@ -8,6 +8,12 @@ import { getMeals } from "@/lib/meals";
 
 import classes from "./page.module.css";
 
+// page metadata
+export const metadata = {
+  title: "Next Foodies - explore meals",
+  description: "Explore delicious meals shared my our loving community",
+};
+
 // server-side component functions can be async
 async function Meals() {
   const meals = await getMeals();

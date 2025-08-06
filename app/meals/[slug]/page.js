@@ -5,6 +5,21 @@ import { getMeal } from "@/lib/meals";
 
 import classes from "./page.module.css";
 
+// page metadata - for a dynamic route
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const meal = getMeal(slug);
+
+  if (!meal) {
+    notFound();
+  }
+
+  return {
+    title: "Next Foodies - " + meal.title.toLowerCase(),
+    description: meal.summary.toLowerCase(),
+  };
+}
+
 export default async function MealPage({ params }) {
   const { slug } = await params;
   const meal = getMeal(slug);

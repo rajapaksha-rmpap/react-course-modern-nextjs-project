@@ -3,7 +3,7 @@ import Header from "@/components/header/Header.jsx";
 import "./globals.css";
 
 export const metadata = {
-  title: "NextLevel Food",
+  title: "Next Foodies",
   description: "Delicious meals, shared by a food-loving community.",
 };
 
